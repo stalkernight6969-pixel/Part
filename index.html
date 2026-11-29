@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#03060c">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Part</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Exo+2:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#03060c;--ink:#dff4ff;--mut:#7fa3b8;--cy:#4cc9ff;--am:#ff9a3c;--gn:#7dffb3;--line:rgba(76,201,255,.18)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Exo 2",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+.app{height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px 4px}
+.brand{font:700 20px/1 Orbitron,sans-serif;letter-spacing:.18em;color:var(--cy);text-shadow:0 0 14px rgba(76,201,255,.6)}
+.status{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--mut);margin-right:auto}
+.dot{width:8px;height:8px;border-radius:50%;background:#46606f}
+[data-mode=listening] .dot{background:var(--gn);box-shadow:0 0 10px var(--gn)}
+[data-mode=speaking] .dot{background:var(--cy);box-shadow:0 0 10px var(--cy)}
+[data-mode=connecting] .dot{background:var(--am);box-shadow:0 0 10px var(--am);animation:bl .6s infinite alternate}
+@keyframes bl{to{opacity:.3}}
+.ib{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:rgba(76,201,255,.05);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.ib svg{width:20px;height:20px}
+.ib[aria-pressed=true]{border-color:var(--cy);color:var(--cy)}
+.stage{position:relative;flex:1 1 auto;min-height:240px}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%}
+.tx{margin:0 16px;max-height:24dvh;overflow-y:auto;display:none;flex-direction:column;gap:6px;font-size:15px;padding:4px 2px}
+.tx.on{display:flex}
+.tx p{margin:0}.tx .u{color:var(--mut)}.tx .a{color:var(--ink)}
+.msg{text-align:center;color:var(--mut);font-size:14px;min-height:21px;padding:6px 18px}
+.call{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px 16px 18px;height:62px;border-radius:31px;border:0;width:calc(100% - 32px);background:linear-gradient(90deg,#0d5c86,#1aa3d9);color:#fff;font:600 19px "Exo 2",sans-serif;letter-spacing:.04em;box-shadow:0 0 26px rgba(76,201,255,.45);cursor:pointer;transition:transform .15s,background .3s}
+.call svg{width:24px;height:24px}
+.call:active{transform:scale(.97)}
+.call.end{background:linear-gradient(90deg,#8a1f2b,#d2394a);box-shadow:0 0 26px rgba(210,57,74,.45)}
+.call[disabled]{opacity:.6}
+button:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="app" id="app" data-mode="idle">
+  <header>
+    <div class="brand">PART</div>
+    <div class="status"><i class="dot"></i><span id="status">Ready</span></div>
+    <button class="ib" id="txBtn" aria-pressed="false" aria-label="Show transcript"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v11H8l-4 4z"/></svg></button>
+  </header>
+  <div class="stage" id="stage"><canvas id="cv"></canvas></div>
+  <div class="tx" id="tx" aria-live="polite"></div>
+  <div class="msg" id="msg">Tap Call Part and just talk.</div>
+  <button class="call" id="call"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2"/></svg><span id="callTxt">Call Part</span></button>
+</div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
